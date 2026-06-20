@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบตู้เลี้ยงจิ้งหรีดอัตโนมัติด้วยเทคโนโลยี IoT | มหาวิทยาลัยราชภัฏบุรีรัมย์</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="งานวิจัยการประยุกต์ใช้เทคโนโลยีอินเทอร์เน็ตของสรรพสิ่ง (IoT) ในการพัฒนาตู้เลี้ยงจิ้งหรีดอัตโนมัติ สำหรับกลุ่มเกษตรกร ชุมชนบ้านหนองใหญ่ มหาวิทยาลัยราชภัฏบุรีรัมย์">
+    <meta name="keywords" content="IoT, ตู้เลี้ยงจิ้งหรีด, ฟาร์มอัจฉริยะ, Smart Farm, บุรีรัมย์, งานวิจัย">
+    
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        secondary: '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #16a34a, #0d9488);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased selection:bg-primary-500 selection:text-white bg-slate-50">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glassmorphism transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-primary-500/30">
+                        IoT
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-secondary">BRU Smart Farm</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#abstract" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">บทคัดย่อ</a>
+                    <a href="#methodology" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">วิธีดำเนินการ</a>
+                    <a href="#results" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">ผลการวิจัย</a>
+                    <a href="#researchers" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">คณะผู้วิจัย</a>
+                </div>
+                <div>
+                    <a href="#" class="hidden md:inline-flex items-center justify-center px-6 py-2.5 border border-transparent rounded-full shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all shadow-primary-500/30 hover:shadow-primary-500/50">
+                        ดาวน์โหลดบทความ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden hero-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div data-aos="fade-down" data-aos-duration="1000">
+                    <span class="inline-block py-1 px-3 rounded-full bg-primary-100 text-primary-700 text-sm font-semibold tracking-wide mb-6">
+                        นวัตกรรมเพื่อการเกษตรยั่งยืน ประจำปี 2568
+                    </span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-secondary leading-tight mb-6">
+                        การพัฒนา <span class="gradient-text">ตู้เลี้ยงจิ้งหรีดอัตโนมัติ</span><br/>ด้วยเทคโนโลยี IoT
+                    </h1>
+                    <p class="mt-4 text-xl text-gray-600 mb-10 leading-relaxed">
+                        ยกระดับกลุ่มเกษตรกร ชุมชนบ้านหนองใหญ่ อำเภอสตึก จังหวัดบุรีรัมย์ 
+                        ด้วยระบบควบคุมอุณหภูมิและความชื้นอัจฉริยะ ลดเวลาดูแล ลดต้นทุน และเพิ่มคุณภาพผลผลิต
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="#abstract" class="inline-flex justify-center items-center px-8 py-3.5 border border-transparent text-base font-medium rounded-full shadow-lg text-white bg-primary-600 hover:bg-primary-700 hover:-translate-y-1 transition-all shadow-primary-500/30">
+                            อ่านงานวิจัยฉบับเต็ม
+                            <svg class="ml-2 -mr-1 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                        </a>
+                        <a href="#results" class="inline-flex justify-center items-center px-8 py-3.5 border-2 border-gray-200 text-base font-medium rounded-full text-gray-700 bg-white hover:bg-gray-50 hover:border-gray-300 hover:-translate-y-1 transition-all">
+                            ดูผลลัพธ์การทดลอง
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 relative max-w-5xl mx-auto" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1200">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-50 via-transparent to-transparent z-10 h-full w-full pointer-events-none rounded-2xl"></div>
+                <!-- ใชัภาพผลลัพธ์หรือกระบวนการเด่นๆ เป็นภาพ Hero -->
+                <div class="rounded-2xl shadow-2xl overflow-hidden border-4 border-white bg-white">
+                    <img src="./images/result-image17.jpeg" alt="ตู้เลี้ยงจิ้งหรีดอัตโนมัติ" class="w-full h-auto object-cover max-h-[500px]" onerror="this.src='https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Abstract Section -->
+    <section id="abstract" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h2 class="text-3xl font-bold text-secondary mb-6 border-l-4 border-primary-500 pl-4">ภาพรวมงานวิจัย (Abstract)</h2>
+                    <div class="prose prose-lg text-gray-600">
+                        <p class="mb-4">
+                            งานวิจัยนี้มีวัตถุประสงค์เพื่อสร้างองค์ความรู้เกี่ยวกับการประยุกต์ใช้เทคโนโลยีอินเทอร์เน็ตของสรรพสิ่ง (IoT) ในการควบคุมสภาพแวดล้อมของการเลี้ยงจิ้งหรีด และออกแบบพัฒนาตู้เลี้ยงจิ้งหรีดอัตโนมัติที่สามารถควบคุมอุณหภูมิและความชื้นได้อย่างเหมาะสม
+                        </p>
+                        <p class="mb-4">
+                            ผู้วิจัยได้ถ่ายทอดเทคโนโลยีและองค์ความรู้ให้กับกลุ่มเกษตรกรในชุมชนบ้านหนองใหญ่ ตำบลหนองใหญ่ อำเภอสตึก จังหวัดบุรีรัมย์ โดยใช้แนวทางการวิจัยเชิงปฏิบัติการแบบมีส่วนร่วม (PAR) 
+                        </p>
+                        <p>
+                            ผลการประเมินพบว่าระบบช่วยลดภาระแรงงานและเวลาในการดูแลฟาร์มจิ้งหรีดได้อย่างมีประสิทธิภาพ โดยมีระดับความพึงพอใจจากเกษตรกรและผู้เชี่ยวชาญอยู่ในระดับ <strong>"ดีมาก"</strong> และสามารถนำไปขยายผลในชุมชนได้จริง
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4" data-aos="fade-left">
+                    <div class="space-y-4">
+                        <div class="rounded-2xl overflow-hidden shadow-lg">
+                            <img src="./images/method-image1.png" alt="การทำงาน" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                        </div>
+                        <div class="bg-primary-50 p-6 rounded-2xl">
+                            <h3 class="font-bold text-primary-700 text-xl mb-2">เป้าหมาย</h3>
+                            <p class="text-sm text-gray-600">ลดต้นทุน เพิ่มผลผลิต ด้วยการจัดการสภาพแวดล้อมที่แม่นยำ</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="bg-slate-800 p-6 rounded-2xl text-white">
+                            <h3 class="font-bold text-white text-xl mb-2">เทคโนโลยี</h3>
+                            <p class="text-sm text-gray-300">NodeMCU ESP8266, DHT11 Sensor, Relay Module & Blynk App</p>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-lg">
+                            <img src="./images/result-image2.jpeg" alt="อุปกรณ์ IoT" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section id="methodology" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-secondary mb-4">ระเบียบวิธีวิจัยและสถาปัตยกรรมระบบ</h2>
+                <p class="text-lg text-gray-600">การออกแบบฮาร์ดแวร์และซอฟต์แวร์ที่ทำงานร่วมกันอย่างสมบูรณ์แบบ เพื่อให้เกษตรกรใช้งานได้ง่ายที่สุด</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row-reverse gap-12 items-center">
+                <div class="w-full lg:w-1/2" data-aos="fade-left">
+                    <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+                        <h3 class="text-2xl font-bold text-primary-700 mb-6">กระบวนการทำงานของระบบ (System Architecture)</h3>
+                        <ul class="space-y-6">
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-100 text-blue-600 font-bold text-xl">1</div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-bold text-gray-900">ตรวจวัดสภาพแวดล้อม</h4>
+                                    <p class="mt-1 text-gray-600">เซนเซอร์ DHT11 ทำหน้าที่อ่านค่าอุณหภูมิและความชื้นสัมพัทธ์ภายในตู้เลี้ยงจิ้งหรีดตลอดเวลา</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-green-100 text-green-600 font-bold text-xl">2</div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-bold text-gray-900">ประมวลผลและสั่งการ</h4>
+                                    <p class="mt-1 text-gray-600">บอร์ดไมโครคอนโทรลเลอร์ NodeMCU ESP8266 รับข้อมูลและประมวลผลตามเงื่อนไขที่กำหนดไว้ (25-35 องศาเซลเซียส)</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-amber-100 text-amber-600 font-bold text-xl">3</div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-bold text-gray-900">ควบคุมอุปกรณ์ไฟฟ้าอัตโนมัติ</h4>
+                                    <p class="mt-1 text-gray-600">สั่งงานโมดูลรีเลย์เพื่อเปิด-ปิด พัดลมระบายอากาศ และหลอดไฟอินฟราเรดเพื่อปรับสภาพแวดล้อมให้เหมาะสม</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-purple-100 text-purple-600 font-bold text-xl">4</div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-bold text-gray-900">การติดตามแบบเรียลไทม์</h4>
+                                    <p class="mt-1 text-gray-600">เชื่อมต่ออินเทอร์เน็ตผ่าน Wi-Fi เพื่อแสดงผลข้อมูลและสถานะการทำงานผ่านแอปพลิเคชัน Blynk บนสมาร์ตโฟน</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="w-full lg:w-1/2" data-aos="fade-right">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="./images/method-image4.png" alt="แผนภาพการทำงานของระบบ" class="w-full h-auto bg-white p-4" onerror="this.src='https://images.unsplash.com/photo-1555664424-778a1e5e1b48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                    </div>
+                    <div class="mt-6 rounded-2xl overflow-hidden shadow-lg border-4 border-white">
+                        <img src="./images/method-image2.png" alt="วงจรฮาร์ดแวร์" class="w-full h-auto bg-white" onerror="this.style.display='none'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Results Section -->
+    <section id="results" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-secondary mb-4">ผลลัพธ์การทดลองและประสิทธิภาพ</h2>
+                <p class="text-lg text-gray-600">ผลการนำไปใช้งานจริงกับเกษตรกรชุมชนบ้านหนองใหญ่ 50 คน พบว่าระบบมีประสิทธิภาพสูงและตอบโจทย์การใช้งานจริง</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Result Card 1 -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden card-hover" data-aos="fade-up" data-aos-delay="0">
+                    <div class="h-48 overflow-hidden relative bg-slate-100 flex justify-center items-center">
+                        <img src="./images/result-image6.jpeg" alt="ผลการควบคุมอุณหภูมิ" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1581092335397-9583eb92d232?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <span class="text-3xl font-bold">25-35°C</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">ควบคุมสภาพแวดล้อมได้แม่นยำ</h3>
+                        <p class="text-gray-600">ระบบสามารถรักษาระดับอุณหภูมิและความชื้นให้อยู่ในช่วงที่เหมาะสมที่สุดสำหรับการเจริญเติบโตของจิ้งหรีดได้อย่างอัตโนมัติ</p>
+                    </div>
+                </div>
+
+                <!-- Result Card 2 -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 overflow-hidden relative bg-slate-100 flex justify-center items-center p-4">
+                        <img src="./images/result-image11.png" alt="ผลการประเมินโดยผู้เชี่ยวชาญ" class="w-full h-full object-contain mix-blend-multiply" onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary-900/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <span class="text-3xl font-bold">x̄ = 4.47</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">ประสิทธิภาพระดับ "ดี"</h3>
+                        <p class="text-gray-600">ผลการประเมินจากผู้เชี่ยวชาญ 3 ท่าน ยืนยันว่าระบบฮาร์ดแวร์และซอฟต์แวร์ทำงานได้เสถียรและมีประสิทธิภาพโดยรวมในระดับดี (S.D. = 0.54)</p>
+                    </div>
+                </div>
+
+                <!-- Result Card 3 -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 overflow-hidden relative bg-slate-100 flex justify-center items-center">
+                        <img src="./images/result-image7.jpeg" alt="ความพึงพอใจของเกษตรกร" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1595801702813-1a2245b7367c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-blue-900/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <span class="text-3xl font-bold">x̄ = 4.49</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">เกษตรกรพึงพอใจสูง</h3>
+                        <p class="text-gray-600">เกษตรกร 50 คน พอใจมากกับระบบ ช่วยลดเวลาในการดูแล ลดต้นทุน เพิ่มคุณภาพผลผลิต ใช้งานสะดวก และขยายผลได้จริง (S.D. = 0.49)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gallery / App Showcase -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4" data-aos="fade-up">
+                <div class="rounded-xl overflow-hidden shadow-md h-40">
+                    <img src="./images/result-image1.jpeg" class="w-full h-full object-cover hover:scale-110 transition-transform" onerror="this.style.display='none'">
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-md h-40">
+                    <img src="./images/result-image8.jpeg" class="w-full h-full object-cover hover:scale-110 transition-transform" onerror="this.style.display='none'">
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-md h-40 bg-gray-100 flex items-center justify-center p-2">
+                    <img src="./images/result-image12.png" class="max-w-full max-h-full object-contain hover:scale-110 transition-transform" onerror="this.style.display='none'">
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-md h-40">
+                    <img src="./images/result-image18.jpeg" class="w-full h-full object-cover hover:scale-110 transition-transform" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Researcher Profile Section -->
+    <section id="researchers" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4 text-white">คณะผู้วิจัย</h2>
+                <div class="w-20 h-1 bg-primary-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Researcher 1 -->
+                <div class="bg-slate-800 rounded-2xl p-8 text-center card-hover border border-slate-700" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-primary-500 mb-6 shadow-xl shadow-primary-500/20 bg-slate-200">
+                        <!-- Try cv2-image3 first, fallback to ui-avatars -->
+                        <img src="./images/cv2-image3.jpeg" alt="ผศ.ดร.เปรม อิงคเวชชากุล" class="w-full h-full object-cover" onerror="this.src='https://ui-avatars.com/api/?name=Prem+Enkvetchakul&background=22c55e&color=fff&size=128'">
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">ผู้ช่วยศาสตราจารย์ ดร.เปรม อิงคเวชชากุล</h3>
+                    <p class="text-primary-400 font-medium mb-4 text-sm">หัวหน้าโครงการวิจัย</p>
+                    <p class="text-slate-400 text-sm mb-4">
+                        อาจารย์ประจำสาขาวิชาเทคโนโลยีสารสนเทศ คณะวิทยาศาสตร์<br>
+                        มหาวิทยาลัยราชภัฏบุรีรัมย์
+                    </p>
+                    <div class="pt-4 border-t border-slate-700">
+                        <a href="mailto:prem.ev@bru.ac.th" class="inline-flex items-center text-slate-300 hover:text-white transition-colors">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            prem.ev@bru.ac.th
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Researcher 2 -->
+                <div class="bg-slate-800 rounded-2xl p-8 text-center card-hover border border-slate-700" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-blue-500 mb-6 shadow-xl shadow-blue-500/20 bg-slate-200">
+                        <img src="https://ui-avatars.com/api/?name=Kittikoon+Boonkate&background=3b82f6&color=fff&size=128" alt="นายกิตติคุณ บุญเกตุ" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">นายกิตติคุณ บุญเกตุ</h3>
+                    <p class="text-blue-400 font-medium mb-4 text-sm">ผู้ร่วมวิจัย</p>
+                    <p class="text-slate-400 text-sm mb-4">
+                        รองคณบดีฝ่ายพัฒนานักศึกษา<br>สาขาวิชาสถิติและวิทยาการสารสนเทศ คณะวิทยาศาสตร์<br>
+                        มหาวิทยาลัยราชภัฏบุรีรัมย์
+                    </p>
+                    <div class="pt-4 border-t border-slate-700">
+                        <a href="mailto:kittikoon.bk@bru.ac.th" class="inline-flex items-center text-slate-300 hover:text-white transition-colors">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            kittikoon.bk@bru.ac.th
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Researcher 3 -->
+                <div class="bg-slate-800 rounded-2xl p-8 text-center card-hover border border-slate-700" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-amber-500 mb-6 shadow-xl shadow-amber-500/20 bg-slate-200">
+                        <!-- Try cv1-image1 -->
+                        <img src="./images/cv1-image1.png" alt="อาจารย์ ดร.กรกช ศิลปกอบ" class="w-full h-full object-cover" onerror="this.src='https://ui-avatars.com/api/?name=Korakoch+Silpakob&background=f59e0b&color=fff&size=128'">
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">อาจารย์ ดร.กรกช ศิลปกอบ</h3>
+                    <p class="text-amber-400 font-medium mb-4 text-sm">ผู้ร่วมวิจัย</p>
+                    <p class="text-slate-400 text-sm mb-4">
+                        อาจารย์ประจำกลุ่มวิชาทดสอบและวิจัยการศึกษา คณะครุศาสตร์<br>
+                        มหาวิทยาลัยราชภัฏบุรีรัมย์
+                    </p>
+                    <div class="pt-4 border-t border-slate-700">
+                        <a href="mailto:korakoch.sk@bru.ac.th" class="inline-flex items-center text-slate-300 hover:text-white transition-colors">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            korakoch.sk@bru.ac.th
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h4 class="text-xl font-bold text-white mb-4">งานวิจัยได้รับทุนสนับสนุนจาก</h4>
+                    <p class="mb-2 flex items-start">
+                        <svg class="w-5 h-5 text-primary-500 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.)
+                    </p>
+                    <p class="flex items-start">
+                        <svg class="w-5 h-5 text-primary-500 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                        เลขที่สัญญา: 100/2568
+                    </p>
+                </div>
+                <div class="md:text-right">
+                    <p class="text-lg font-medium text-white mb-2">ลิขสิทธิ์ของมหาวิทยาลัยราชภัฏบุรีรัมย์ พ.ศ. 2568</p>
+                    <p class="text-sm">คณะวิทยาศาสตร์ และ คณะครุศาสตร์ มหาวิทยาลัยราชภัฏบุรีรัมย์</p>
+                    <p class="text-sm mt-1">439 ถ.จิระ อ.เมือง จ.บุรีรัมย์ 31000</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS Animation Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 800,
+        });
+
+        // Navbar blur on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('rgba(255, 255, 255, 0.85)', 'rgba(255, 255, 255, 0.95)');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
